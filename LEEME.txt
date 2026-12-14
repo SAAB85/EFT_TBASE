@@ -6,15 +6,14 @@ Seccion: 005V - 2026-2
 
 QUE HAY EN ESTE REPOSITORIO
 1) Informe_EFT_BDY1103_Clinica.pdf / .docx
-   Informe unico de la Evaluacion Final Transversal (34 paginas):
+   Informe unico de la Evaluacion Final Transversal (31 paginas):
    contexto de negocio, solucion relacional en PL/SQL, solucion NoSQL
    en MongoDB, conclusiones y recomendaciones, y anexos con el codigo
    fuente y las evidencias de ejecucion.
 
 2) Presentacion_EFT_BDY1103_Clinica.pdf / .pptx
    Presentacion de defensa. Contiene 19 laminas principales y 8 laminas
-   de respaldo (R1 a R8) con codigo y evidencia. Incluye notas del
-   orador en cada lamina.
+   de respaldo (R1 a R8) con codigo y evidencia.
 
 3) BD_Clinica_EP2_Completa.sql
    Script unico y autoejecutable para Oracle. Se ejecuta desde cero:

@@ -489,7 +489,7 @@ SELECT 'receta_detalle', COUNT(*) FROM receta_detalle
 ORDER BY 1;
 
 -- =====================================================================
--- 5. EJEMPLOS DE LOS CONTENIDOS EXIGIDOS POR LA PAUTA
+-- 5. EJEMPLOS DE LOS CONTENIDOS DE LA SOLUCION
 -- =====================================================================
 
 -- =====================================================================
@@ -583,7 +583,7 @@ END;
 -- Cursor INTERNO (con parametro): recibe el id del paciente actual y
 -- trae sus citas con JOIN a medico. El bucle anidado abre el cursor
 -- interno con un valor distinto por cada paciente (mas de un Loop en
--- forma simultanea, tal como exige la pauta).
+-- forma simultanea).
 -- =====================================================================
 
 DECLARE

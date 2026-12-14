@@ -21,8 +21,8 @@ La clínica agenda citas, atiende pacientes, emite recetas que descuentan stock 
 
 | Archivo | Descripción |
 |---|---|
-| `Informe_EFT_BDY1103_Clinica.pdf` / `.docx` | Informe único de la EFT: contexto, solución PL/SQL, solución NoSQL, conclusiones, anexos con código y evidencias (34 páginas) |
-| `Presentacion_EFT_BDY1103_Clinica.pdf` / `.pptx` | Presentación de defensa: 19 láminas principales + 8 láminas de respaldo con código y evidencias, con notas del orador |
+| `Informe_EFT_BDY1103_Clinica.pdf` / `.docx` | Informe único de la EFT: contexto, solución PL/SQL, solución NoSQL, conclusiones, anexos con código y evidencias (31 páginas) |
+| `Presentacion_EFT_BDY1103_Clinica.pdf` / `.pptx` | Presentación de defensa: 19 láminas principales + 8 láminas de respaldo con código y evidencias |
 | `BD_Clinica_EP2_Completa.sql` | Script Oracle/PL/SQL autoejecutable: crea las 12 tablas, carga los datos y demuestra todos los objetos PL/SQL |
 | `BD_Clinica_MongoDB_EP3.js` | Script MongoDB/mongosh autoejecutable: crea la base `clinica`, validadores, índices, carga, CRUD y agregaciones |
 | `Evidencia_Ejecucion_Oracle.txt` | Salida real de SQL Developer al ejecutar el script Oracle |
