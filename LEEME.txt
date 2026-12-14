@@ -1,0 +1,84 @@
+BDY1103 - TALLER DE BASE DE DATOS
+EVALUACION FINAL TRANSVERSAL - CASO: SISTEMA DE GESTION DE UNA CLINICA
+Solucion integrada (Oracle PL/SQL + MongoDB)
+Estudiante: Sebastian Antipan
+Seccion: 005V - 2026-2
+
+QUE HAY EN ESTE REPOSITORIO
+1) Informe_EFT_BDY1103_Clinica.pdf / .docx
+   Informe unico de la Evaluacion Final Transversal (34 paginas):
+   contexto de negocio, solucion relacional en PL/SQL, solucion NoSQL
+   en MongoDB, conclusiones y recomendaciones, y anexos con el codigo
+   fuente y las evidencias de ejecucion.
+
+2) Presentacion_EFT_BDY1103_Clinica.pdf / .pptx
+   Presentacion de defensa. Contiene 19 laminas principales y 8 laminas
+   de respaldo (R1 a R8) con codigo y evidencia. Incluye notas del
+   orador en cada lamina.
+
+3) BD_Clinica_EP2_Completa.sql
+   Script unico y autoejecutable para Oracle. Se ejecuta desde cero:
+   limpia el esquema, crea las 12 tablas, carga los 120 pacientes y los
+   datos del caso, y luego crea y demuestra todos los objetos:
+   - RECORD, VARRAY, cursores con y sin parametros, loops anidados
+   - excepciones predefinidas y definidas por el usuario
+   - sp_registrar_cita, sp_resumen_clinica
+   - fn_calcular_edad, fn_total_pacientes
+   - pkg_gestion_pacientes, pkg_reportes_clinica (parte publica y privada)
+   - trg_descontar_stock (fila) y trg_bitacora_cita (sentencia)
+   EJECUTAR ESTE para la parte relacional.
+
+4) BD_Clinica_MongoDB_EP3.js
+   Script unico y autoejecutable para MongoDB (mongosh). Crea la base
+   "clinica" desde cero, define 6 colecciones con validacion $jsonSchema,
+   crea 13 indices, carga 120 pacientes y 240 citas, y demuestra:
+   - operaciones CRUD (create, read, update, delete) y agregaciones
+   - estado final: 6 colecciones, 398 documentos (120 pacientes, 240 citas)
+   EJECUTAR ESTE para la parte NoSQL.
+
+5) Evidencia_Ejecucion_Oracle.txt
+   Salida real de SQL Developer al ejecutar el script Oracle: carga masiva,
+   salidas de RECORD/VARRAY, cursores, excepciones, procedimientos, funciones,
+   packages y triggers. Incluye el resumen final: 246 citas, 3489 unidades
+   de stock, 113 detalles de receta y 1 registro en la bitacora.
+
+6) Evidencia_Ejecucion_MongoDB.txt
+   Salida real de mongosh al ejecutar el script MongoDB: rechazos del
+   validador (sexo "X" y stock -5), resultados de CRUD, reportes de
+   agregacion y resumen final (120 pacientes, 240 citas, 398 documentos).
+
+COMO EJECUTAR ORACLE
+- Abrir BD_Clinica_EP2_Completa.sql y ejecutarlo completo (F5 en SQL
+  Developer, o @ruta/BD_Clinica_EP2_Completa.sql en SQL*Plus).
+- El script ya incluye SET SERVEROUTPUT ON SIZE UNLIMITED.
+- No requiere ejecutar nada antes: limpia y vuelve a crear el esquema.
+- La carga usa DBMS_RANDOM.SEED(2026): los datos son reproducibles.
+- Resultados esperados:
+  * sp_resumen_clinica: 120 pacientes, 10 medicos, 243 citas y 3489 de stock.
+  * pkg_reportes_clinica: 10 filas (29, 22, 28, 24, 25, 14, 26, 20, 22 y 33
+    citas por medico); medico 9999 devuelve -1; contador de usos 12.
+  * Trigger de sentencia: 3 citas en una sentencia dejan 1 registro.
+  * Estado final: 246 citas, 3489 stock, 113 detalles de receta y 1 bitacora.
+
+COMO EJECUTAR MONGODB
+- Requiere MongoDB y mongosh instalados.
+- Opcion 1:  mongosh --file BD_Clinica_MongoDB_EP3.js
+- Opcion 2:  abrir mongosh y ejecutar  load("BD_Clinica_MongoDB_EP3.js")
+- El script elimina y recrea la base "clinica". No usar en una base con
+  datos reales.
+- Al finalizar debe imprimir: "Script EP3 ejecutado correctamente."
+- Resultado esperado:
+  * 10 especialidades, 6 consultorios, 10 medicos, 120 pacientes,
+    12 medicamentos y 240 citas.
+  * 398 documentos totales.
+  * Citas: 144 ATENDIDAS, 48 PROGRAMADAS, 24 CANCELADAS y 24 NO_ASISTIO.
+  * 96 citas con al menos una receta.
+
+RELACION CON EL INFORME EFT
+El informe unico (Informe_EFT_BDY1103_Clinica.pdf) integra ambas partes:
+- Seccion 2: solucion relacional en PL/SQL, con la demostracion de cada objeto.
+- Seccion 3: solucion NoSQL en MongoDB, con modelo, validadores, indices, CRUD
+  y consultas de agregacion.
+- Anexos: codigo fuente y evidencias de ejecucion.
+Este repositorio reune el informe, la presentacion, los dos scripts y las dos
+evidencias para que el docente pueda revisar y reproducir la solucion completa.
